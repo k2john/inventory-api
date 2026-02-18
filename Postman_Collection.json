@@ -1,0 +1,228 @@
+{
+  "info": {
+    "_postman_id": "inventory-api-collection",
+    "name": "Inventory API - ITAS5 Lab Exercise",
+    "description": "Collection for testing Express + TypeScript Inventory API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/items",
+      "type": "string"
+    },
+    {
+      "key": "itemId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Items",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Item by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["1"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST - Create New Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"USB Cable\",\n  \"category\": \"Accessory\",\n  \"quantity\": 50,\n  \"condition\": \"good\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. PUT - Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"USB Cable 3.0\",\n  \"category\": \"Accessory\",\n  \"quantity\": 45,\n  \"condition\": \"good\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/6",
+          "host": ["{{baseUrl}}"],
+          "path": ["6"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE - Remove Item",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/6",
+          "host": ["{{baseUrl}}"],
+          "path": ["6"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Test Validation - Invalid Item Name",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"X\",\n  \"category\": \"Accessory\",\n  \"quantity\": 50,\n  \"condition\": \"good\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Test Validation - Invalid Condition",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Mouse\",\n  \"category\": \"Peripheral\",\n  \"quantity\": 20,\n  \"condition\": \"broken\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. Test Validation - Invalid Quantity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Monitor\",\n  \"category\": \"Display\",\n  \"quantity\": 0,\n  \"condition\": \"good\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Test 404 - Non-existent Item",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["999"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Test 404 - Invalid Route",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/invalid-route",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "invalid-route"],
+          "protocol": "http"
+        }
+      },
+      "response": []
+    }
+  ]
+}
